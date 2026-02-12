@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FebzStore - Top Up Free Fire</title>
+
+  <link rel="icon" href="ASET/Fs.png">
+  <link rel="stylesheet" href="style.css">
+
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="ASET/Fs.png" alt="Logo">
+    <span>FebzStore</span>
+  </div>
+  <nav>
+    <a onclick="scrollToSection('heroSection')">Home</a>
+    <a onclick="scrollToSection('orderSection')">Order</a>
+    <a onclick="scrollToSection('qrisSection')">Pembayaran</a>
+    <a onclick="adminLogin()">Admin</a>
+  </nav>
+</header>
+
+<!-- HERO FIX -->
+<section class="hero">
+  <div class="bg bg1"></div>
+  <div class="bg bg2"></div>
+  <div class="bg bg3"></div>
+  <div class="bg bg4"></div>
+
+  <div class="hero-content">
+    <h1>Top Up Free Fire 🎮</h1>
+    <p>Cepat - Aman - Terpercaya</p>
+    <button class="btn-order">Order Sekarang</button>
+  </div>
+</section>
+<section class="order-section" id="orderSection">
+  <h2>Order Sekarang</h2>
+  <input type="text" id="playerId" placeholder="Masukkan ID Player">
+  <input type="text" id="produk" placeholder="Pilih Nominal" readonly>
+  <button onclick="orderNow()">Order Sekarang</button>
+</section>
+
+<section class="products" id="products"></section>
+
+<section class="order-section" id="qrisSection">
+  <h2>Pembayaran QRIS / DANA</h2>
+  <img src="ASET/QR.png" class="qris-img" alt="QRIS">
+  <p id="totalBayar">Total: -</p>
+  <button onclick="bayarDana()">Bayar via DANA</button>
+  <button onclick="konfirmasiBayar()">Saya Sudah Bayar</button>
+</section>
+
+<footer class="footer">
+  &copy; 2026 FebzStore • Top Up Free Fire
+</footer>
+
+<!-- LOGIN ADMIN -->
+<div id="loginAdmin">
+  <div class="login-box">
+    <h2>Login Admin</h2>
+    <input type="text" id="adminUser" placeholder="Username">
+    <input type="password" id="adminPass" placeholder="Password">
+    <button onclick="cekAdmin()">Login</button>
+    <p id="loginError"></p>
+    <button onclick="closeAdmin()">Batal</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-container">
+    <h2>Admin Panel</h2>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('diamondTab')">Diamond</div>
+      <div class="tab" onclick="switchTab('buyerTab')">Pembeli</div>
+    </div>
+
+    <div id="diamondTab" class="tab-content active">
+      <button class="admin-btn" onclick="tambahDiamond()">Tambah Diamond</button>
+      <button class="admin-btn" onclick="resetDiamond()">Reset Diamond</button>
+
+      <table id="diamondTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama Diamond</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="buyerTab" class="tab-content">
+      <button class="admin-btn" onclick="resetBuyer()">Reset Pembeli</button>
+
+      <table id="buyerTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player ID</th>
+            <th>Diamond</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <button class="admin-btn logout-btn" onclick="logoutAdmin()">
+      Kembali / Logout
+    </button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
